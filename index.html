@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<h1>Optimalebestellmenge</h1>
+</head>
+
+<script>
+function fOptimalebestellmenge () {
+
+var Bestellmenge;
+var Lagerkostenstück;
+var Bestellkosten;
+var vAusgabe="";
+var GK;
+var Menge=1;
+var BM;
+var BK;
+var LK;
+
+
+Bestellmenge = document.getElementById("idMenge").value;
+Bestellkosten = document.getElementById("idKosten").value;
+Lagerkostenstück = document.getElementById("idLagerkosten").value;
+
+vAusgabe+= "<table border=1>";
+vAusgabe+= "<tr><th>Bestellanzahl im Jahr</th><th>Bestellmenge</th><th>Lagerkosten</th><th>Bestellkosten</th><th>Gesamtkosten</th></tr>";
+
+while (Menge<=12) {
+
+BM=Bestellmenge/Menge;
+LK=BM*Lagerkostenstück;
+BK=Menge*Bestellkosten;
+GK=LK+BK;
+
+vAusgabe+= "<tr><td>"+ Menge +"</td><td>"+ BM.toFixed(2) +"</td><td>"+ LK.toFixed(2) +"</td><td>"+ BK.toFixed(2) +"</td><td>"+ GK.toFixed(2) +"</td></tr>";
+
+Menge++;
+}
+
+
+vAusgabe+= "</table>";
+document.getElementById("ida").innerHTML = vAusgabe;
+
+}
+
+</script>
+
+
+<body>
+    
+
+    <input id="idMenge" type="text" value="1200">
+    <input id="idKosten" type="text" value="40">
+    <input id="idLagerkosten" type="text" value="0.30">
+
+   
+    <button onClick="fOptimalebestellmenge();">Klick mich!</button>
+
+    <div id="ida"></div>
+</body>
+</html>
